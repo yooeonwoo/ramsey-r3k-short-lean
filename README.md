@@ -44,7 +44,7 @@ ruby scripts/validate-formalization.rb
 lake env leanchecker Solution
 ```
 
-The five definitions and the five theorem names are listed in `comparator.json`. The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`.
+`Challenge.lean` contains the five definitions and the five theorem statements (with deliberate `sorry` placeholders). `comparator.json` selects the five theorem names (with `"definition_names": []`) and permits only the standard kernel axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## References
 
