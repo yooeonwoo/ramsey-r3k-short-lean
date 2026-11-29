@@ -1,0 +1,212 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A short proof that R(3,k) = Θ(k²/log k) in Lean 4"
+  description: >-
+    Lean 4 formalization of the main results of Harris, Hefty, Horn, King and
+    Pfender, "A short proof that R(3,k) = Θ(k²/log k)". The nibble-free random
+    construction (two random blow-ups of G(m,p) with triangle deletions) gives,
+    for every large n, a triangle-free graph on n vertices with independence
+    number at most 10·sqrt(n log n), hence R(3,k) ≥ (1/200 - ε) k²/log k.
+    Shearer's bound on the independence number of triangle-free graphs gives
+    R(3,k) ≤ (1 + ε) k²/log k. The whole probabilistic argument is carried out
+    on a finite sample space with explicit weights, without measure theory.
+  authors:
+    - "Eonwoo Yoo (yooeonwoo)"
+  responsible_maintainers:
+    - "Eonwoo Yoo (yooeonwoo)"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "05D40", "05C55", "05C80", "05C69"]
+
+sources:
+  - title: "A short proof that R(3,k) = Θ(k²/log k)"
+    authors: ["Samuel Harris", "Zion Hefty", "Paul Horn", "Dylan King", "Florian Pfender"]
+    id: "arxiv:2609.01782"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.01782"
+    relationship: "formalizes"
+    note: >-
+      arXiv preprint of 1 September 2026 (math.CO). Theorems 1.2, 1.3 and 5.1,
+      Corollary 5.2, the headline Θ estimate, and Lemmas 3.1, 3.2, 4.1 and 4.2
+      in the adapted form described under fidelity.
+    license: "arXiv.org perpetual non-exclusive license 1.0"
+    author_endorsement: "not-contacted"
+  - title: "A note on the independence number of triangle-free graphs, II"
+    authors: ["James B. Shearer"]
+    id: "doi:10.1016/0095-8956(91)90080-4"
+    type: "article"
+    location: "Journal of Combinatorial Theory, Series B 53 (1991), no. 2, 300-307"
+    relationship: "formalizes"
+    note: >-
+      Origin of the recursive degree weights and of Theorem 5.1, which the
+      preprint reproduces in its Section 5.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The Ramsey number R(3,t) has order of magnitude t²/log t"
+    authors: ["Jeong Han Kim"]
+    id: "doi:10.1002/rsa.3240070302"
+    type: "article"
+    location: "Random Structures & Algorithms 7 (1995), no. 3, 173-207"
+    relationship: "background"
+    note: "First proof of the matching lower bound, by a nibble process. Not formalized here."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All five compared statements are proved: Shearer's inequality (Theorem
+    5.1), the existence of the Ramsey number R(3,k) for every k together with
+    the upper bound of Corollary 5.2, the construction of Theorem 1.3, the
+    lower bound of Theorem 1.2, and the Θ(k²/log k) estimate with explicit
+    constants 1/400 and 2. Asymptotic statements are formalized as "for every
+    ε > 0, for all sufficiently large n (or k)". Theorem 1.3 is proved for all
+    sufficiently large n; the paper's phrasing "for every n" with an o(1) term
+    carries the same content. Theorem 1.1 of the paper (constant 1/2, from a
+    different article) is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RamseyR3kShort.shearer_indep_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RamseyR3kShort.ramsey3_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RamseyR3kShort.triangle_free_small_indep"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RamseyR3kShort.ramsey3_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RamseyR3kShort.ramsey3_theta"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "Claude Code (Claude Agent SDK) inside Orca"
+      tool_setup: >-
+        Local Lean 4.35.0-rc2 and the matching Mathlib release, compiled
+        module by module with lake. The agent read the LaTeX source of the
+        preprint, designed the adapted proof, and wrote and repaired the Lean
+        code from compiler output. A multiprecision script checked the
+        parameter inequalities at two sample orders before they were proved.
+      cost:
+        wall_time: "about one hour"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation"
+      prompting_notes: >-
+        The maintainer supplied the LaTeX source, the five target statements,
+        the definitions and the registry constraints. This agent authored the
+        probabilistic lower bound: Concentration, Independence, Exposure,
+        RandomGraph, Deletions, GoodEvent, GoodProb, Survival, Parameters,
+        Numerics, UnionBound, Proof and Solution, and edited Projection and
+        Construction.
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Codex inside Orca"
+      tool_setup: "Local Lean 4.35.0-rc2 and the matching Mathlib release."
+      prompting_notes: >-
+        An earlier agent in the same checkout authored Challenge, Defs,
+        Weights, ShearerLocal, Shearer, Ramsey, Upper, Asymptotics and the
+        first versions of Construction and Projection, that is, Theorem 5.1,
+        Corollary 5.2 and the two conditional reductions.
+  spend_usd: "not tracked"
+  notes: >-
+    Two agents (gpt-6.2-astra and claude-fable-5-2) wrote the Lean development
+    in sequence under the maintainer's direction, and every result is checked
+    mechanically.
+
+fidelity:
+  divergences: >-
+    Statements. Corollary 5.2 additionally asserts that a forcing order
+    exists for every k, so that the infimum defining R(3,k) is attained. Each
+    o(1) is rendered as "for every ε > 0, eventually". Integer roundings are
+    explicit: base graphs have floor(n / log² n) + 1 vertices, and independent
+    sets of size floor(10·sqrt(n log n)) + 1 are excluded.
+    Proof of Theorem 1.3. The construction and its deletion rules are those
+    of Section 2. The union bound runs over representative sets of size
+    floor(4·sqrt(n log n)) + 1 on which one of the two projections is
+    injective, extracted from each large set by Lemma 4.1 with the fraction
+    2/5 instead of 1/2 - ε, rather than over the large sets themselves;
+    Lemma 4.2 is applied to these representative sets. This leaves more room
+    in the exponent, so the constants of Lemma 3.1 are weaker than in the
+    paper (fibres at most 3 log² n, neighbourhoods at most 2pn, base
+    codegrees at most 4 log n), and a single Chernoff inequality of the form
+    exp(((e - 1)·mean - a)/b) is used throughout. In Lemma 3.2 closed pairs
+    are counted as distinct pairs: pairs inside a fibre once, and the
+    remaining pairs with multiplicity over their common neighbours, because
+    the displayed sum over all base vertices counts a fibre pair once for
+    every neighbour of its fibre. The three classes are kept with thresholds
+    log⁴ n and (n log n)^(1/4)·log⁶ n; the size of the large class is
+    obtained from the medium-class total, and the small class uses a Chernoff
+    bound for bounded variables on disjoint blocks of edges in place of
+    McDiarmid's inequality. Conditioning on the event of Lemma 3.2 inside
+    Lemma 4.2 is replaced by a joint probability with the good event, proved
+    by a martingale identity for the ordered exposure that involves no
+    conditioning on later edges.
+    Section 5. The proof of Corollary 5.2 shows directly that
+    floor(k / f(k)) vertices force a triangle or an independent set of size
+    k, using k·f(k) ≥ log k - 5, instead of optimizing over the maximum
+    degree.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Checked mechanically by the Lean kernel, leanchecker and an axiom audit of
+    the five compared declarations. The correspondence of the statements with
+    the preprint was checked by the authoring agent against the LaTeX source.
+    No independent human referee has reviewed the proof, and cross-model and
+    registry reviews are separate steps.
+
+alignment:
+  namespace: "RamseyR3kShort"
+  statements:
+    - source: "Theorem 5.1 (Shearer 1991)"
+      lean: "RamseyR3kShort.shearer_indep_bound"
+      module: "Solution"
+      status: "proved"
+      note: "For every finite triangle-free graph, the sum of f(deg v) is at most the independence number."
+    - source: "Corollary 5.2"
+      lean: "RamseyR3kShort.ramsey3_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Existence of a forcing order for every k, and R(3,k) ≤ (1 + ε) k²/log k for large k."
+    - source: "Theorem 1.3"
+      lean: "RamseyR3kShort.triangle_free_small_indep"
+      module: "Solution"
+      status: "proved"
+      note: "For large n, a triangle-free graph on Fin n with independence number at most (10 + ε)·sqrt(n log n)."
+    - source: "Theorem 1.2"
+      lean: "RamseyR3kShort.ramsey3_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "R(3,k) ≥ (1/200 - ε) k²/log k for large k."
+    - source: "Title and abstract"
+      lean: "RamseyR3kShort.ramsey3_theta"
+      module: "Solution"
+      status: "proved"
+      note: "Explicit constants 1/400 and 2 for all large k."
+
+acknowledgements: >-
+  The mathematics is due to the cited authors. Built with Lean 4 and Mathlib,
+  following the Palomar project template.

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RamseyR3kShort.shearer_indep_bound",
+    "RamseyR3kShort.ramsey3_upper_bound",
+    "RamseyR3kShort.triangle_free_small_indep",
+    "RamseyR3kShort.ramsey3_lower_bound",
+    "RamseyR3kShort.ramsey3_theta"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
